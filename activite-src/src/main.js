@@ -37,10 +37,31 @@ async function start() {
     say('Connexion à Discord…');
     await sdk.ready();
     say('Bienvenue dans la salle S7. Les joueurs apparaîtront ici dès qu’ils joueront.', 9000);
+    suivreLaSalle();
   } catch (e) {
     console.error(e);
     say('Impossible de se connecter à Discord. Ferme et relance l’Activité.');
   }
+}
+
+// Toutes les 3 secondes, on demande à Bot-Alli qui joue à quoi
+// (mappage d'URL « /bot » → bot-alli.onrender.com dans le portail Discord).
+function suivreLaSalle() {
+  const maj = async () => {
+    try {
+      const r = await fetch('/bot/api/salle', { cache: 'no-store' });
+      if (!r.ok) return;
+      const { joueurs = [] } = await r.json();
+      room.setPlayers(joueurs.map(j => ({
+        id: String(j.id),
+        name: String(j.name ?? '').slice(0, 32),
+        game: j.game,
+        avatar: typeof j.avatar === 'string' && j.avatar.startsWith('/cdn/') ? j.avatar : undefined,
+      })));
+    } catch { /* Bot-Alli injoignable : on réessaie au prochain tour */ }
+  };
+  maj();
+  setInterval(maj, 3000);
 }
 
 start();
