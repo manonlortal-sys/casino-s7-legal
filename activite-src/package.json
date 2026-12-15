@@ -1,0 +1,12 @@
+{
+  "name": "s7-activite",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build" },
+  "dependencies": {
+    "@discord/embedded-app-sdk": "latest",
+    "@fontsource/noto-sans": "latest",
+    "@fontsource/playfair-display": "latest"
+  },
+  "devDependencies": { "vite": "latest" }
+}

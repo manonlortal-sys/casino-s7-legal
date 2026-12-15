@@ -1,0 +1,24 @@
+@import '@fontsource/noto-sans/600.css';
+@import '@fontsource/noto-sans/700.css';
+@import '@fontsource/playfair-display/700-italic.css';
+@import '@fontsource/playfair-display/900-italic.css';
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#060404}
+body{overflow:hidden;font-family:"Noto Sans",system-ui,sans-serif}
+svg{display:block;width:100vw;height:100vh}
+text{font-family:"Noto Sans",system-ui,sans-serif}
+.seat{cursor:pointer;transition:transform 1.8s cubic-bezier(.5,0,.3,1),opacity .6s}
+.spin{animation:sp 7s linear infinite;transform-box:fill-box;transform-origin:center}
+.ball{animation:sp 2.2s linear infinite reverse;transform-box:view-box;transform-origin:0 0}
+@keyframes sp{to{transform:rotate(360deg)}}
+.bulb{animation:bl 1.2s steps(2) infinite}
+.bulb:nth-child(2n){animation-delay:.6s}
+@keyframes bl{50%{opacity:.25}}
+.glowp{animation:gp 3s ease-in-out infinite}
+@keyframes gp{50%{opacity:.55}}
+#banner,#tip{transition:opacity .4s}
+#tip{pointer-events:none}
+#status{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:rgba(10,6,6,.88);border:1px solid #f6d68a;color:#f6e8c8;font:600 14px "Noto Sans",system-ui,sans-serif;transition:opacity .6s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+#status:empty{display:none}
+@media(prefers-reduced-motion:reduce){.seat{transition:none}.spin,.ball,.bulb,.glowp{animation:none}}
